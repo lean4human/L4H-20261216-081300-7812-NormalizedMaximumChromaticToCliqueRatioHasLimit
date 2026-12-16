@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "目标在自然数上全定义。空顶点集和单顶点集这两个初值不参与 n ≥ 2 的收敛条件。",
+      "clause": "maximum-ratio-over-exactly-n-vertices",
+      "conclusion": "得到的是对同一张图先取色数与团数之比，再对有限非空候选集取最大值。Lean 的实数上确界在这一集合上达到。",
+      "definitions": "原文 H 是最少着色数，K 是最大完全子图的顶点数。Lean 的 chromaticNumber.toNat 与 cliqueNum 分别给出这两项。",
+      "dependencies": "对应 Mathlib 的 SimpleGraph、chromaticNumber 和 cliqueNum，以及有限图范围的实数上确界。",
+      "hypotheses": "图是有限简单图，图的阶固定为 n。所有 n ≥ 2 的候选图均有单点团，故分母至少为一。",
+      "nonvacuity": "Fin n 上的无边图提供每个 n 的候选图，有限顶点集也允许给每个顶点分配自己的颜色，保证色数有限。",
+      "quantifiers": "对每个 n ≥ 2 取遍恰有 n 个顶点的全部简单图。Fin n 通过重标号覆盖每个这样的同构类，两个图不变量都保持。",
+      "scope_and_credit": "极值域及两个图不变量来自 Erdős 第 253 页的定义和第 254 页式（3）。固定上游 Lean 采用相同的最大化表达式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的 Real.logb 与实数除法在初始项也有定义。去掉 n = 0、1 后，变形和换底公式都在正实数范围内。",
+      "clause": "normalization-by-n-over-squared-log2",
+      "conclusion": "结果是 f(n)(log₂ n)²/n。换成底数 b，整个序列除以 (log₂ b)²，所以原问题的极限存在性和正性等价。",
+      "definitions": "实数 n 除以 Real.logb 2 n 的平方作为外层分母，与题面括号和原式中 n/(log n)² 的结构一致。",
+      "dependencies": "此处使用 Mathlib 的 Real.logb、实数幂和除法。底数二也与 AFM v2 和固定上游形式化一致。",
+      "hypotheses": "对 n ≥ 2，n 与 log₂ n 均为正。换底采用任意固定 b > 1，此时 log₂ b 为正的常数。",
+      "nonvacuity": "归一化分母在完整的 n ≥ 2 整数尾部为正。只要这一尾部仍成立，初始项取何值均不改变收敛。",
+      "quantifiers": "每个 n ≥ 2 使用同一个底数二并在取完该阶最大值之后归一化。整数 n 随序列趋于无穷。",
+      "scope_and_credit": "Erdős 式（3）给出归一化分式。AFM v2 采用以二为底的对数，其数值上界使用这一约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Filter.atTop 忽略任何有限前缀，故 Lean 对全部自然数建序列与双语题面沿 n ≥ 2 取极限一致。",
+      "clause": "existence-of-positive-finite-real-limit",
+      "conclusion": "Lean 的 ∃ L : ℝ 给有限实数见证，0 < L 明写正性。结合原文增长界，它与式（3）询问的极限存在性等价。",
+      "definitions": "Filter.Tendsto 把自然数的 Filter.atTop 送到实数 L 的邻域滤子，表述沿整数趋于无穷时的通常序列极限。",
+      "dependencies": "冻结目标使用实数邻域及自然数上的 atTop，外部文献只说明数学范围。目标准入以题仓正式 CI 及同次回执为准。",
+      "hypotheses": "Erdős 的式（1）、（2）提供正下界和有限上界。固定命题的收敛断言没有附加 Ramsey 前提。",
+      "nonvacuity": "增长界保证正的 liminf 与有限的 limsup。证明目标仍须建立两者相等，给出上下增长阶不能单独完成该步骤。",
+      "quantifiers": "存在一个实数 L，使对每个正误差，所有充分大的整数 n 的归一化值都落入 L 的该误差邻域。",
+      "scope_and_credit": "原极限归功于 Paul Erdős。AFM 定理 1.2 的 ℓ² 使用两个独立前提，第 1.3 是上界。Palomar 的四个相关声明只覆盖界、增长阶以及极限存在时的区间。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "065ff5090ef370a8c534131e67477f3a5390871b25a81501a074cfbe7100369e",
+  "repository": "lean4human/L4H-20261216-081300-7812-NormalizedMaximumChromaticToCliqueRatioHasLimit",
+  "reviewer_operation": "site-review-Qj1j-hjUT92-Cs2tZtN6cEaSHfScoP-TmSFWRMC7eiQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 253 页定义 G_n、色数 H 与最大团的顶点数 K。第 254 页 P 574 式（3）完整给出恰有 n 个顶点的图的最大比值、除以 n/(log n)² 及 n → ∞ 的极限。式（1）、（2）证明 Θ 增长阶，故若极限存在便是正有限实数。1967 年印出的底二上界常数 1 与 AFM v2 第 2 页复核所得常数 4 有别。AFM v2 定理 2.1 给出 limsup 的 Ramsey 表达式，定理 2.2 给出 liminf 下界。定理 1.3 无条件给出上界 3.71943 + o(1)，在猜想 1.1 下改进为 3.70831 + o(1)。定理 1.2 同时假定猜想 1.1 和对角 Ramsey 数对数增长率收敛到 ℓ，才得到原序列趋于 ℓ²。固定 Formal Conjectures 把主命题标为 research open。Palomar 第 1 版登记的四项是上下界、增长阶和极限若存在时的区间。现有引文支持上述部分结果与条件结论。https://arxiv.org/pdf/2512.16062v2#page=2",
+  "source_digest": "fd33fcf70fc65dbc36b96209f792206204ab84067c9e81299ea52575ce305a86",
+  "target_id": "proposition"
+}
