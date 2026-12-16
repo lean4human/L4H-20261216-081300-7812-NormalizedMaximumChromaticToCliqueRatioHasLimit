@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0d35b02d1e088acb30fa54d2f03255bd8031ef79799405c346fef91d43ebb215",
-      "source": {
-        "revision": "a4f11e854e466856d2d998fe7ae8fca97698162f",
-        "path": "README.md",
-        "sha256": "fd33fcf70fc65dbc36b96209f792206204ab84067c9e81299ea52575ce305a86",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some remarks on chromatic graphs (1967), printed p. 254, Eq. (3), P 574. The sentence begins “It seems likely that” and ends “but I have not been able to prove (3).”",
-        "prior_credit": "Paul Erdős proposed the limit and proved matching upper and lower orders of growth in 1967. Igor Araujo, Rafael Filipe and Rafael Miyazaki clarified the constant furnished by the 1967 upper-bound method, improved the unconditional upper bound and proved a conditional limit formula in arXiv:2512.16062v2. The Formal Conjectures authors supplied the upstream Lean formulation. Skyler Niedzielski formalized the 1967 growth bounds and the resulting conditional interval, as recorded in Palomar."
-      },
       "reading": {
         "en": {
           "statement": "For a finite simple graph $G$, let $\\chi(G)$ be its chromatic number and let $\\omega(G)$ be the number of vertices in a largest clique. For every integer $n\\ge 2$, define\n$$f(n)=\\max_{G:\\,|V(G)|=n}\\frac{\\chi(G)}{\\omega(G)},$$\nwhere the maximum ranges over all simple graphs with exactly $n$ vertices. Does there exist a finite real number $L>0$ such that\n$$\\lim_{n\\to\\infty}\\frac{f(n)}{n/(\\log_2 n)^2}=L\\,?$$",
@@ -35,7 +23,43 @@
           "title": "色数与团数最大比值的归一化极限（Erdős 第 627 题）",
           "value": "固定命题精确表达色数与团数的极值比是否具有单一的渐近首项常数，可据此核验原极限问题的证明或否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "在 n = 0 或 n = 1 处，Lean 的全定义除法给出值。Filter.atTop 最终只考虑 n ≥ 2，届时所有图的团数至少为一，归一化分母为正。",
+        "correspondence": {
+          "conclusion": "存在正实数 L，使最大比值除以 n/(log₂ n)² 的序列沿自然数趋于 L。实数类型保证见证有限。",
+          "correspondence": "严格 KaTeX 0.19.1 解析了英文十三处与中文十二处公式。两种题面的公式逐字相同，英文假设额外显式写出被替换的底二记号。发布请求、管理回读及冻结的双语章节一致。固定底数改变使序列乘以正的常数，保持正有限极限的存在性。",
+          "definitions": "H 对应色数，K 对应最大完全子图的顶点数。给图重标号到 Fin n 保持两数，有限非空图域上的实数上确界能够取到。",
+          "hypotheses": "沿 n ≥ 2 的整数尾部取极限。整个图类由有限简单图与恰有 n 个顶点规定，底数二是固定归一化约定。",
+          "reviewer": "site-review-Qj1j-hjUT92-Cs2tZtN6cEaSHfScoP-TmSFWRMC7eiQ",
+          "scope": "式（1）、（2）给增长阶，式（3）询问收敛。AFM 第 1.2 定理的条件收敛与第 1.3 定理的上界属于背景。回读保留 original-conjecture 主引文和 graph-theory、erdos-problems、research-paper、conjecture 四个标签，题源登记为 open-question。",
+          "source_statement": "Erdős 1967 年原文第 253 页定义 H、K 与 G_n。第 254 页式（3）标为 P 574，伴随 It seems likely that 和作者尚未证明的说明。今索引列为 Erdős 第 627 题。https://users.renyi.hu/~p_erdos/1967-23.pdf#page=2"
+        },
+        "dependencies": "冻结 Lean 文件通过 Mathlib 使用 SimpleGraph、chromaticNumber、cliqueNum、Real.logb 及 Filter.Tendsto。目标只声明命题，部分结果的引用独立于目标。Lean elaboration 和准入等待题仓 CI。",
+        "domains": "n 是自然数，G 是 Fin n 上的有限简单图。色数在这一图域总是有限，团数为自然数，两者转为实数后相除，序列与极限均在实数中。",
+        "evidence": {
+          "audit_sha256": "77b886b63a477be2993759c8818c223c68b84060e8767aea1c5dbcc2d82470c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "065ff5090ef370a8c534131e67477f3a5390871b25a81501a074cfbe7100369e"
+        },
+        "nonvacuity": "每个 Fin n 都可取无边图，故最大化的集合非空。Erdős 的正下界与有限上界把归一化序列限制在正的有界区间。是否收敛仍是额外要求。",
+        "preparer": "site-publication-a4f11e854e466856d2d998fe7ae8fca97698162f",
+        "reviewer": "site-review-Qj1j-hjUT92-Cs2tZtN6cEaSHfScoP-TmSFWRMC7eiQ",
+        "source_sha256": "fd33fcf70fc65dbc36b96209f792206204ab84067c9e81299ea52575ce305a86",
+        "target_digest": "0d35b02d1e088acb30fa54d2f03255bd8031ef79799405c346fef91d43ebb215"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some remarks on chromatic graphs (1967), printed p. 254, Eq. (3), P 574. The sentence begins “It seems likely that” and ends “but I have not been able to prove (3).”",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the limit and proved matching upper and lower orders of growth in 1967. Igor Araujo, Rafael Filipe and Rafael Miyazaki clarified the constant furnished by the 1967 upper-bound method, improved the unconditional upper bound and proved a conditional limit formula in arXiv:2512.16062v2. The Formal Conjectures authors supplied the upstream Lean formulation. Skyler Niedzielski formalized the 1967 growth bounds and the resulting conditional interval, as recorded in Palomar.",
+        "revision": "a4f11e854e466856d2d998fe7ae8fca97698162f",
+        "sha256": "fd33fcf70fc65dbc36b96209f792206204ab84067c9e81299ea52575ce305a86"
+      },
+      "state": "ready",
+      "target_digest": "0d35b02d1e088acb30fa54d2f03255bd8031ef79799405c346fef91d43ebb215"
     }
   }
 }
